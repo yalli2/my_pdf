@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DAINEDU PDF 자료실 — 후안샘이 만든 PDF 모음</title>
+<meta name="description" content="다인에듀 후안샘이 만든 교재·문제집·가이드·브로셔 PDF를 한곳에서 보고 내려받는 자료실">
+<link rel="preconnect" href="https://cdn.jsdelivr.net">
+<link href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable.min.css" rel="stylesheet">
+<style>
+  :root{
+    --blue:#2563eb; --orange:#f97316; --purple:#8b5cf6; --green:#16a34a; --pink:#db2777; --slate:#64748b;
+    --ink:#0f172a; --muted:#64748b; --line:#e2e8f0; --bg:#f6f7fb; --card:#ffffff; --radius:16px;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;font-family:"Pretendard Variable",Pretendard,-apple-system,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;background:var(--bg);color:var(--ink);line-height:1.5}
+  a{color:inherit}
+  .wrap{max-width:1180px;margin:0 auto;padding:0 20px}
+
+  header{background:linear-gradient(135deg,#0f172a 0%,#1e293b 60%,#312e81 100%);color:#fff;padding:44px 0 88px;position:relative;overflow:hidden}
+  header::after{content:"";position:absolute;right:-120px;top:-120px;width:420px;height:420px;border-radius:50%;
+    background:conic-gradient(from 0deg,var(--blue),var(--orange),var(--purple),var(--green),var(--blue));opacity:.16;filter:blur(8px)}
+  .brand{display:flex;align-items:center;gap:12px;font-weight:800;letter-spacing:.08em;font-size:14px;opacity:.9}
+  .logo{display:flex;gap:4px}
+  .logo span{width:12px;height:12px;border-radius:3px}
+  h1{font-size:clamp(28px,4.4vw,44px);margin:18px 0 8px;letter-spacing:-.02em;line-height:1.2}
+  .sub{margin:0;color:#cbd5e1;font-size:16px;max-width:640px}
+  .stats{display:flex;gap:12px;margin-top:26px;flex-wrap:wrap;position:relative;z-index:1}
+  .stat{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.14);border-radius:12px;padding:10px 16px;min-width:120px}
+  .stat b{display:block;font-size:22px}
+  .stat small{color:#cbd5e1;font-size:12.5px}
+
+  .toolbar{background:var(--card);border-radius:var(--radius);box-shadow:0 10px 30px rgba(15,23,42,.08);padding:16px;margin-top:-56px;position:relative;z-index:2}
+  .row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+  .search{flex:1 1 280px;display:flex;align-items:center;gap:8px;border:1.5px solid var(--line);border-radius:12px;padding:0 12px;background:#fff}
+  .search:focus-within{border-color:var(--blue)}
+  .search input{border:0;outline:0;font:inherit;font-size:15.5px;padding:12px 0;width:100%;background:transparent}
+  select{font:inherit;font-size:14.5px;border:1.5px solid var(--line);border-radius:12px;padding:11px 12px;background:#fff;color:var(--ink)}
+  .view-toggle{display:flex;border:1.5px solid var(--line);border-radius:12px;overflow:hidden}
+  .view-toggle button{border:0;background:#fff;padding:10px 13px;cursor:pointer;font:inherit;font-size:14px;color:var(--muted)}
+  .view-toggle button.on{background:var(--ink);color:#fff}
+  .chips{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+  .chip{border:1.5px solid var(--line);background:#fff;border-radius:999px;padding:7px 14px;font:inherit;font-size:14px;cursor:pointer;display:flex;gap:6px;align-items:center;color:var(--ink)}
+  .chip .n{font-size:12px;color:var(--muted);background:#f1f5f9;border-radius:999px;padding:0 7px}
+  .chip.on{background:var(--ink);border-color:var(--ink);color:#fff}
+  .chip.on .n{background:rgba(255,255,255,.18);color:#fff}
+  .chip .dot{width:9px;height:9px;border-radius:50%}
+
+  main{padding:26px 0 60px}
+  .result-line{display:flex;justify-content:space-between;align-items:center;margin:4px 2px 14px;color:var(--muted);font-size:14px;gap:10px;flex-wrap:wrap}
+  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:16px}
+  .card{background:var(--card);border-radius:var(--radius);border:1px solid var(--line);display:flex;flex-direction:column;overflow:hidden;transition:transform .15s,box-shadow .15s}
+  .card:hover{transform:translateY(-2px);box-shadow:0 12px 28px rgba(15,23,42,.09)}
+  .card .top{display:flex;gap:14px;padding:18px 18px 10px}
+  .pdf-ico{flex:none;width:46px;height:56px;border-radius:8px;position:relative;color:#fff;font-weight:800;font-size:11px;display:flex;align-items:flex-end;justify-content:center;padding-bottom:7px;letter-spacing:.04em}
+  .pdf-ico::before{content:"";position:absolute;right:0;top:0;border-style:solid;border-width:0 14px 14px 0;border-color:transparent var(--bg) transparent transparent}
+  .cat{font-size:12.5px;font-weight:700;letter-spacing:.02em}
+  .card h3{margin:2px 0 0;font-size:17px;line-height:1.35;letter-spacing:-.01em}
+  .card p{margin:0;padding:0 18px;color:#475569;font-size:14.5px;flex:1}
+  .meta{display:flex;gap:12px;flex-wrap:wrap;color:var(--muted);font-size:13px;padding:12px 18px 0}
+  .tags{display:flex;gap:6px;flex-wrap:wrap;padding:10px 18px 0}
+  .tag{font-size:12px;background:#f1f5f9;color:#475569;border-radius:6px;padding:2px 8px}
+  .actions{display:flex;gap:8px;padding:16px 18px 18px}
+  .btn{flex:1;display:inline-flex;align-items:center;justify-content:center;gap:6px;border-radius:10px;padding:10px 12px;font:inherit;font-size:14.5px;font-weight:600;cursor:pointer;text-decoration:none;border:1.5px solid var(--line);background:#fff;color:var(--ink)}
+  .btn:hover{border-color:#94a3b8}
+  .btn.primary{background:var(--blue);border-color:var(--blue);color:#fff}
+  .btn.primary:hover{background:#1d4ed8}
+  .btn svg{width:17px;height:17px}
+
+  /* list view */
+  .grid.list{grid-template-columns:1fr;gap:10px}
+  .grid.list .card{flex-direction:row;align-items:center;flex-wrap:wrap}
+  .grid.list .card .top{flex:1 1 320px;padding:14px 16px}
+  .grid.list .card p,.grid.list .card .tags{display:none}
+  .grid.list .meta{padding:0 16px;flex:0 0 auto}
+  .grid.list .actions{padding:12px 16px;flex:0 0 auto}
+  .grid.list .btn{flex:none}
+
+  .empty{text-align:center;padding:60px 20px;color:var(--muted);background:#fff;border-radius:var(--radius);border:1px dashed var(--line)}
+  .notice{font-size:13px;color:var(--muted);margin-top:8px}
+
+  /* viewer */
+  .modal{position:fixed;inset:0;background:rgba(15,23,42,.72);display:none;z-index:50;padding:24px}
+  .modal.open{display:flex;align-items:center;justify-content:center}
+  .viewer{background:#fff;border-radius:14px;width:min(1100px,100%);height:min(92vh,1000px);display:flex;flex-direction:column;overflow:hidden}
+  .viewer-head{display:flex;align-items:center;gap:10px;padding:12px 14px;border-bottom:1px solid var(--line)}
+  .viewer-head b{flex:1;font-size:15.5px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .viewer-head .btn{flex:none;padding:8px 12px;font-size:13.5px}
+  .viewer iframe{flex:1;border:0;width:100%;background:#525659}
+  .x{border:0;background:#f1f5f9;border-radius:10px;width:38px;height:38px;cursor:pointer;font-size:20px;line-height:1}
+
+  footer{border-top:1px solid var(--line);padding:26px 0 40px;color:var(--muted);font-size:13.5px}
+  footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+  @media (max-width:640px){
+    header{padding:32px 0 80px}
+    .modal{padding:0}
+    .viewer{height:100%;border-radius:0}
+  }
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <div class="brand">
+      <div class="logo"><span style="background:var(--blue)"></span><span style="background:var(--orange)"></span><span style="background:var(--purple)"></span><span style="background:var(--green)"></span></div>
+      DAINEDU · 후안샘
+    </div>
+    <h1>PDF 자료실</h1>
+    <p class="sub">지금까지 만든 교재·문제집·학습 가이드·제안서·뉴스레터를 한곳에서 바로 보고 내려받을 수 있습니다.</p>
+    <div class="stats">
+      <div class="stat"><b id="sCount">–</b><small>PDF 자료</small></div>
+      <div class="stat"><b id="sCat">–</b><small>분류</small></div>
+      <div class="stat"><b id="sSize">–</b><small>전체 용량</small></div>
+      <div class="stat"><b id="sDate">–</b><small>최근 업데이트</small></div>
+    </div>
+  </div>
+</header>
+
+<div class="wrap">
+  <section class="toolbar" aria-label="검색과 분류">
+    <div class="row">
+      <label class="search">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#94a3b8" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+        <input id="q" type="search" placeholder="제목·설명·태그로 검색 (예: DELE, 문제집, 브로셔)" autocomplete="off">
+      </label>
+      <select id="sort" aria-label="정렬">
+        <option value="new">최신순</option>
+        <option value="old">오래된순</option>
+        <option value="name">이름순</option>
+        <option value="size">용량 큰 순</option>
+      </select>
+      <div class="view-toggle" role="group" aria-label="보기 방식">
+        <button id="vGrid" class="on" title="카드 보기">▦ 카드</button>
+        <button id="vList" title="목록 보기">☰ 목록</button>
+      </div>
+    </div>
+    <div class="chips" id="chips"></div>
+  </section>
+
+  <main>
+    <div class="result-line"><span id="resultText">불러오는 중…</span><span id="srcText"></span></div>
+    <div class="grid" id="grid"></div>
+  </main>
+</div>
+
+<footer>
+  <div class="wrap">
+    <span>© 다인원격평생교육직업학원 (DAINEDU) · <a href="https://www.dainedu.net" target="_blank" rel="noopener">www.dainedu.net</a></span>
+    <span>문의 admin@dainedu.net · 031-429-0701</span>
+  </div>
+</footer>
+
+<div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="vTitle">
+  <div class="viewer">
+    <div class="viewer-head">
+      <b id="vTitle"></b>
+      <a class="btn" id="vOpen" target="_blank" rel="noopener">새 탭</a>
+      <a class="btn primary" id="vDown" download>다운로드</a>
+      <button class="x" id="vClose" aria-label="닫기">×</button>
+    </div>
+    <iframe id="vFrame" title="PDF 미리보기"></iframe>
+  </div>
+</div>
+
+<script>
+(() => {
+  const CAT_COLORS = {
+    "스페인어 교재": "#2563eb", "시험 대비 문제집": "#f97316", "학습 가이드": "#16a34a",
+    "제안서·브로셔": "#8b5cf6", "뉴스레터": "#db2777", "기타": "#64748b"
+  };
+  const PDF_DIR = "pdf/";
+  const $ = s => document.querySelector(s);
+  let all = [], cats = [], state = { q: "", cat: "전체", sort: "new", view: "grid" };
+
+  try { const v = localStorage.getItem("mypdf_view"); if (v) state.view = v; } catch (e) {}
+
+  const fmtSize = b => !b ? "" : b >= 1048576 ? (b / 1048576).toFixed(1) + " MB" : Math.max(1, Math.round(b / 1024)) + " KB";
+  const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+  const urlOf = f => PDF_DIR + encodeURIComponent(f);
+  const titleFromFile = f => f.replace(/\.pdf$/i, "").replace(/[_]+/g, " ").trim();
+
+  function repoInfo() {
+    const h = location.hostname, p = location.pathname.split("/").filter(Boolean);
+    if (h.endsWith(".github.io")) return { owner: h.split(".")[0], repo: p[0] || h };
+    return { owner: "yalli2", repo: "my_pdf" };
+  }
+
+  async function load() {
+    let manifest = { categories: [], items: [] };
+    try { manifest = await (await fetch("pdfs.json", { cache: "no-store" })).json(); } catch (e) {}
+    const byFile = new Map(manifest.items.map(i => [i.file, i]));
+    let listed = null;
+    try {
+      const { owner, repo } = repoInfo();
+      const r = await fetch(`https://api.github.com/repos/${owner}/${repo}/contents/pdf`, { headers: { Accept: "application/vnd.github+json" } });
+      if (r.ok) listed = (await r.json()).filter(x => x.type === "file" && /\.pdf$/i.test(x.name));
+    } catch (e) {}
+
+    if (listed) {
+      all = listed.map(x => {
+        const m = byFile.get(x.name) || {};
+        return { file: x.name, size: x.size, title: m.title || titleFromFile(x.name), category: m.category || "기타",
+                 date: m.date || "", desc: m.desc || "", tags: m.tags || [] };
+      });
+      $("#srcText").textContent = "저장소의 pdf 폴더와 자동 동기화";
+    } else {
+      all = manifest.items.map(i => ({ ...i, size: i.size || 0 }));
+      $("#srcText").textContent = "";
+    }
+    const order = manifest.categories || [];
+    cats = [...new Set(all.map(i => i.category))].sort((a, b) => (order.indexOf(a) + 99 * (order.indexOf(a) < 0)) - (order.indexOf(b) + 99 * (order.indexOf(b) < 0)));
+
+    const total = all.reduce((s, i) => s + (i.size || 0), 0);
+    const latest = all.map(i => i.date).filter(Boolean).sort().pop();
+    $("#sCount").textContent = all.length;
+    $("#sCat").textContent = cats.length;
+    $("#sSize").textContent = total ? fmtSize(total) : "–";
+    $("#sDate").textContent = latest ? latest.slice(2).replace(/-/g, ".") : "–";
+    renderChips(); render();
+  }
+
+  function renderChips() {
+    const count = c => c === "전체" ? all.length : all.filter(i => i.category === c).length;
+    $("#chips").innerHTML = ["전체", ...cats].map(c =>
+      `<button class="chip ${state.cat === c ? "on" : ""}" data-c="${esc(c)}">` +
+      (c !== "전체" ? `<span class="dot" style="background:${CAT_COLORS[c] || "#64748b"}"></span>` : "") +
+      `${esc(c)} <span class="n">${count(c)}</span></button>`).join("");
+  }
+
+  function render() {
+    const q = state.q.trim().toLowerCase();
+    let list = all.filter(i => (state.cat === "전체" || i.category === state.cat) &&
+      (!q || [i.title, i.desc, i.category, i.file, ...(i.tags || [])].join(" ").toLowerCase().includes(q)));
+    const cmp = {
+      new: (a, b) => (b.date || "").localeCompare(a.date || "") || a.title.localeCompare(b.title, "ko"),
+      old: (a, b) => (a.date || "9").localeCompare(b.date || "9"),
+      name: (a, b) => a.title.localeCompare(b.title, "ko"),
+      size: (a, b) => (b.size || 0) - (a.size || 0)
+    }[state.sort];
+    list.sort(cmp);
+
+    $("#grid").className = "grid" + (state.view === "list" ? " list" : "");
+    $("#vGrid").classList.toggle("on", state.view === "grid");
+    $("#vList").classList.toggle("on", state.view === "list");
+    $("#resultText").textContent = all.length ? `${list.length}개 자료` + (state.cat !== "전체" ? ` · ${state.cat}` : "") : "";
+
+    if (!all.length) { $("#grid").innerHTML = `<div class="empty">아직 올라온 PDF가 없습니다.<br>저장소의 <b>pdf</b> 폴더에 파일을 올리면 자동으로 여기에 나타납니다.</div>`; return; }
+    if (!list.length) { $("#grid").innerHTML = `<div class="empty">검색 결과가 없습니다. 다른 검색어나 분류를 선택해 보세요.</div>`; return; }
+
+    const dl = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11"/><path d="m7 10 5 5 5-5"/><path d="M5 20h14"/></svg>`;
+    const eye = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg>`;
+    $("#grid").innerHTML = list.map(i => {
+      const c = CAT_COLORS[i.category] || "#64748b";
+      return `<article class="card">
+        <div class="top">
+          <div class="pdf-ico" style="background:${c}">PDF</div>
+          <div><div class="cat" style="color:${c}">${esc(i.category)}</div><h3>${esc(i.title)}</h3></div>
+        </div>
+        ${i.desc ? `<p>${esc(i.desc)}</p>` : `<p></p>`}
+        <div class="meta">${i.date ? `<span>📅 ${esc(i.date)}</span>` : ""}${i.size ? `<span>💾 ${fmtSize(i.size)}</span>` : ""}</div>
+        ${(i.tags || []).length ? `<div class="tags">${i.tags.map(t => `<span class="tag">#${esc(t)}</span>`).join("")}</div>` : ""}
+        <div class="actions">
+          <button class="btn" data-view="${esc(i.file)}">${eye}보기</button>
+          <a class="btn primary" href="${urlOf(i.file)}" download="${esc(i.file)}">${dl}다운로드</a>
+        </div>
+      </article>`;
+    }).join("");
+  }
+
+  function openViewer(file) {
+    const i = all.find(x => x.file === file); if (!i) return;
+    const u = urlOf(file);
+    if (window.matchMedia("(max-width:640px)").matches && /iPhone|iPad|Android/i.test(navigator.userAgent)) { window.open(u, "_blank"); return; }
+    $("#vTitle").textContent = i.title;
+    $("#vOpen").href = u; $("#vDown").href = u; $("#vDown").setAttribute("download", file);
+    $("#vFrame").src = u;
+    $("#modal").classList.add("open"); document.body.style.overflow = "hidden";
+  }
+  function closeViewer() { $("#modal").classList.remove("open"); $("#vFrame").src = "about:blank"; document.body.style.overflow = ""; }
+
+  $("#q").addEventListener("input", e => { state.q = e.target.value; render(); });
+  $("#sort").addEventListener("change", e => { state.sort = e.target.value; render(); });
+  $("#chips").addEventListener("click", e => { const b = e.target.closest(".chip"); if (!b) return; state.cat = b.dataset.c; renderChips(); render(); });
+  $("#grid").addEventListener("click", e => { const b = e.target.closest("[data-view]"); if (b) openViewer(b.dataset.view); });
+  const setView = v => { state.view = v; try { localStorage.setItem("mypdf_view", v); } catch (e) {} render(); };
+  $("#vGrid").addEventListener("click", () => setView("grid"));
+  $("#vList").addEventListener("click", () => setView("list"));
+  $("#vClose").addEventListener("click", closeViewer);
+  $("#modal").addEventListener("click", e => { if (e.target.id === "modal") closeViewer(); });
+  document.addEventListener("keydown", e => { if (e.key === "Escape") closeViewer(); });
+
+  load();
+})();
+</script>
+</body>
+</html>
